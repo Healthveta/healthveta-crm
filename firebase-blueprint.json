@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Private healthcare clinic lead record owned by an agency owner.",
+      "type": "object",
+      "properties": {
+        "clinicName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Name of the healthcare clinic or hospital group"
+        },
+        "doctorName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Primary doctor or medical director name"
+        },
+        "specialty": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": [
+            "Dentist",
+            "Dermatologist",
+            "Ophthalmology / LASIK",
+            "Fertility / IVF",
+            "Orthopedic",
+            "Physiotherapy",
+            "Hospital Group",
+            "Multi-Specialty Clinic",
+            "Other"
+          ],
+          "description": "Medical specialty of the clinic"
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Neighborhood or city area"
+        },
+        "market": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": [
+            "Mumbai / India",
+            "Toronto / Canada",
+            "Other International"
+          ],
+          "description": "Target geographic market"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Primary clinic phone number"
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "WhatsApp number for direct outreach"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Contact email address"
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Clinic website URL"
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Google Maps listing URL"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": [
+            "Cold Call",
+            "Clinic Walk-In",
+            "Instagram DM",
+            "LinkedIn",
+            "Email",
+            "Website Form",
+            "Referral"
+          ],
+          "description": "Lead acquisition channel"
+        },
+        "serviceInterest": {
+          "type": "array",
+          "description": "Requested agency services (Personal Branding, 24/7 AI Receptionist, Local SEO, AI Video Avatars, Website)"
+        },
+        "stage": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": [
+            "New Lead",
+            "Contacted",
+            "Follow-Up Needed",
+            "Demo Booked",
+            "Proposal Sent",
+            "Won",
+            "Lost"
+          ],
+          "description": "Current CRM pipeline stage"
+        },
+        "dealValue": {
+          "type": "number",
+          "description": "Monthly retainer or project deal value"
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 3,
+          "enum": [
+            "INR",
+            "CAD"
+          ],
+          "description": "Deal value currency"
+        },
+        "nextFollowUpDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+          "description": "Scheduled follow-up date in YYYY-MM-DD format"
+        },
+        "notes": {
+          "type": "array",
+          "description": "Timestamped call and visit log entries (max 50)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was last updated"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the CRM owner"
+        }
+      },
+      "required": [
+        "clinicName",
+        "doctorName",
+        "specialty",
+        "area",
+        "market",
+        "phone",
+        "whatsapp",
+        "email",
+        "website",
+        "googleMapsUrl",
+        "source",
+        "serviceInterest",
+        "stage",
+        "dealValue",
+        "currency",
+        "nextFollowUpDate",
+        "notes",
+        "createdAt",
+        "updatedAt",
+        "ownerUid"
+      ]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "Private healthcare clinic leads strictly isolated per authenticated ownerUid"
+    }
+  }
+}
